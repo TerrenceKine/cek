@@ -1,10 +1,13 @@
--- KaelBotak Hub (Private Visual & Utility Hub)
--- Safe Client-Side Build
+--========================================================--
+-- KAELBOTAK HUB - FINAL VERSION
+-- Safe Client-Side Utility Hub
+--========================================================--
 
-----------------------------------------------------
+-----------------------------
 -- LOADING SCREEN
-----------------------------------------------------
+-----------------------------
 local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "KaelBotakLoading"
 ScreenGui.Parent = game.CoreGui
 
 local Frame = Instance.new("Frame")
@@ -20,21 +23,20 @@ Text.TextScaled = true
 Text.Font = Enum.Font.GothamBold
 Text.Parent = Frame
 
--- Fade Out Animation
 task.spawn(function()
     for i = 1, 50 do
         Frame.BackgroundTransparency = i/50
         Text.TextTransparency = i/50
         task.wait(0.03)
     end
-    Frame:Destroy()
+    ScreenGui:Destroy()
 end)
 
-----------------------------------------------------
+-----------------------------
 -- WATERMARK
-----------------------------------------------------
+-----------------------------
 local Watermark = Instance.new("TextLabel")
-Watermark.Parent = ScreenGui
+Watermark.Parent = game.CoreGui
 Watermark.Size = UDim2.new(0, 250, 0, 40)
 Watermark.Position = UDim2.new(1, -260, 0, 10)
 Watermark.BackgroundTransparency = 1
@@ -43,15 +45,15 @@ Watermark.TextColor3 = Color3.fromRGB(255, 255, 255)
 Watermark.Font = Enum.Font.GothamBold
 Watermark.TextSize = 24
 
-----------------------------------------------------
--- MAIN UI LIBRARY
-----------------------------------------------------
+-----------------------------
+-- UI LIBRARY
+-----------------------------
 local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
 local Window = Library.CreateLib("KaelBotak Hub", "DarkTheme")
 
-----------------------------------------------------
+-----------------------------
 -- VISUAL TAB
-----------------------------------------------------
+-----------------------------
 local VisualTab = Window:NewTab("Visual")
 local VisualSection = VisualTab:NewSection("Display Settings")
 
@@ -66,9 +68,9 @@ VisualSection:NewSlider("FOV", "Adjust camera FOV", 120, 70, function(v)
     workspace.CurrentCamera.FieldOfView = v
 end)
 
-----------------------------------------------------
+-----------------------------
 -- MOVEMENT TAB
-----------------------------------------------------
+-----------------------------
 local MoveTab = Window:NewTab("Movement")
 local MoveSection = MoveTab:NewSection("Player Movement")
 
@@ -84,9 +86,9 @@ MoveSection:NewSlider("JumpPower", "Local jump power", 100, 50, function(v)
     end)
 end)
 
-----------------------------------------------------
+-----------------------------
 -- AUTO TAP TAB (CLIENT-SIDE)
-----------------------------------------------------
+-----------------------------
 local AutoTab = Window:NewTab("Auto Tap")
 local AutoSection = AutoTab:NewSection("Tap Meter")
 
@@ -106,3 +108,7 @@ task.spawn(function()
         end
     end
 end)
+
+--========================================================--
+-- END OF FILE
+--========================================================--
